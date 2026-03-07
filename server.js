@@ -1,5 +1,6 @@
 const express = require('express');
 const bodyParser = require('body-parser');
+const cookieParser = require('cookie-parser');
 const path = require('path');
 const fs = require('fs');
 const routes = require('./routes');
@@ -21,6 +22,15 @@ app.set('views', path.join(__dirname, 'views'));
 app.use(bodyParser.urlencoded({ extended: true }));
 app.use(bodyParser.json());
 app.use(bodyParser.raw({ type: 'application/xml' }));
+app.use(cookieParser());
+
+// INSECURE COOKIES: Setting a sensitive cookie without HttpOnly or Secure flags
+app.use((req, res, next) => {
+    if (!req.cookies.session_token) {
+        res.cookie('session_token', 'SAMPLE-TOKEN-12345', { httpOnly: false, secure: false });
+    }
+    next();
+});
 
 // Use Routes
 app.use('/', routes);

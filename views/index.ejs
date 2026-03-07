@@ -39,11 +39,32 @@
         <input type="submit" value="Import XML">
     </form>
 
+    <h2>SSRF (Server Side Request Forgery)</h2>
+    <form action="/fetch-url" method="GET">
+        URL: <input type="text" name="url" value="http://localhost:3000/debug-info">
+        <input type="submit" value="Fetch URL">
+    </form>
+
+    <h2>Update Profile (CSRF)</h2>
+    <form action="/update-profile" method="POST">
+        New Email: <input type="email" name="email" value="hacker@example.com">
+        <input type="submit" value="Update Email">
+    </form>
+
+    <h2>Update Settings (Prototype Pollution)</h2>
+    <p>Submit JSON to update settings (e.g. {"__proto__": {"polluted": true}})</p>
+    <form action="/update-settings" method="POST">
+        Settings (JSON): <input type="text" name="settings" value='{"admin": true}'>
+        <input type="submit" value="Update Settings">
+    </form>
+
     <h2>Useful Links</h2>
     <ul>
         <li><a href="/redirect?url=https://google.com">Redirect to Google (Open Redirect)</a></li>
         <li><a href="/readfile?file=package.json">Read package.json (Path Traversal)</a></li>
         <li><a href="/deserialize?data={'test':'value'}">Deserialize Test (Insecure Deserialization)</a></li>
+        <li><a href="/user/1">View User 1 (IDOR)</a></li>
+        <li><a href="/debug-info">Debug Info (Information Exposure)</a></li>
     </ul>
 
     <!-- HARDCODED SECRET: Frontend API Key (Visible in Source) -->

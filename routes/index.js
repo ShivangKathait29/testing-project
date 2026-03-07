@@ -28,5 +28,10 @@ router.get('/readfile', vulns.readFile);
 router.post('/upload', upload.single('file'), vulns.uploadFile);
 router.post('/xml-import', vulns.xmlImport);
 router.get('/deserialize', vulns.deserialize);
+router.get('/fetch-url', vulns.fetchUrl);
+router.post('/update-profile', vulns.updateProfile);
+router.get('/user/:id', vulns.getUser);
+router.post('/update-settings', vulns.updateSettings);
+router.get('/debug-info', vulns.debugInfo);
 
 module.exports = router;
