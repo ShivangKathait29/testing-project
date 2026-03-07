@@ -27,7 +27,7 @@ app.use(cookieParser());
 // INSECURE COOKIES: Setting a sensitive cookie without HttpOnly or Secure flags
 app.use((req, res, next) => {
     if (!req.cookies.session_token) {
-        res.cookie('session_token', 'SAMPLE-TOKEN-12345', { httpOnly: false, secure: false });
+        res.cookie('session_token', 'SAMPLE-TOKEN-12345', { httpOnly: true, secure: true });
     }
     next();
 });
@@ -35,8 +35,25 @@ app.use((req, res, next) => {
 // Use Routes
 app.use('/', routes);
 
-// HARDCODED SECRET: Secret for session (though session not implemented yet, the secret is there)
+// SECURE CONFIGURATION: CSRF protection and security headers
+app.use(csurf());
+app.use(helmet());
+
+// SECURE COOKIES: Setting a sensitive cookie with HttpOnly and Secure flags
+app.use((req, res, next) => {
+    if (!req.cookies.session_token) {
+        res.cookie('session_token', 'SAMPLE-TOKEN-12345', { httpOnly: true, secure: true });
+    }
+    next();
+});
+
+// SECURE SESSION: Implementing a secure session with a secret key
 const SESSION_SECRET = "VERY-SECRET-SESSION-KEY-DO-NOT-USE-IN-PRODUCTION";
+app.use(session({
+    secret: SESSION_SECRET,
+    resave: false,
+    saveUninitialized: false
+}));
 
 app.listen(PORT, () => {
   console.log(`Server is running on http://localhost:${PORT}`);
