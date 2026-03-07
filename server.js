@@ -27,7 +27,7 @@ app.use(cookieParser());
 // INSECURE COOKIES: Setting a sensitive cookie without HttpOnly or Secure flags
 app.use((req, res, next) => {
     if (!req.cookies.session_token) {
-        res.cookie('session_token', 'SAMPLE-TOKEN-12345', { httpOnly: false, secure: false });
+        res.cookie('session_token', 'SAMPLE-TOKEN-12345', { httpOnly: true, secure: true });
     }
     next();
 });
